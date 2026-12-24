@@ -1,0 +1,248 @@
+SPI_Write(lcd_Command  , 0xFF);
+	SPI_Write(lcd_Parameter , 0x77);
+	SPI_Write(lcd_Parameter , 0x01);
+	SPI_Write(lcd_Parameter , 0x00);
+	SPI_Write(lcd_Parameter , 0x00);
+	SPI_Write(lcd_Parameter , 0x10);
+
+	SPI_Write(lcd_Command  , 0xc0);
+	SPI_Write(lcd_Parameter , 0x3b);	
+	SPI_Write(lcd_Parameter , 0x00);	
+
+	SPI_Write(lcd_Command  , 0xC1);
+	SPI_Write(lcd_Parameter , 0x0d);	//VBP
+	SPI_Write(lcd_Parameter , 0x02);
+
+	SPI_Write(lcd_Command  , 0xC2);
+	SPI_Write(lcd_Parameter , 0x31);
+	SPI_Write(lcd_Parameter , 0x05);
+
+//	SPI_Write(lcd_Command  , 0xC7);//开镜像显示
+//	SPI_Write(lcd_Parameter , 0x04);
+	
+	SPI_Write(lcd_Command  , 0xCD);
+	SPI_Write(lcd_Parameter , 0x08);
+	
+	SPI_Write(lcd_Command  , 0xB0); 	//Positive Voltage Gamma Control  
+	SPI_Write(lcd_Parameter , 0x00); 
+	SPI_Write(lcd_Parameter , 0x11);
+	SPI_Write(lcd_Parameter , 0x18);
+	SPI_Write(lcd_Parameter , 0x0e);
+	SPI_Write(lcd_Parameter , 0x11);
+	SPI_Write(lcd_Parameter , 0x06);
+	SPI_Write(lcd_Parameter , 0x07);
+	SPI_Write(lcd_Parameter , 0x08);
+	SPI_Write(lcd_Parameter , 0x07);
+	SPI_Write(lcd_Parameter , 0x22);
+	SPI_Write(lcd_Parameter , 0x04);
+	SPI_Write(lcd_Parameter , 0x12);
+	SPI_Write(lcd_Parameter , 0x0f);
+	SPI_Write(lcd_Parameter , 0xaa);
+	SPI_Write(lcd_Parameter , 0x31);
+	SPI_Write(lcd_Parameter , 0x18);
+
+	SPI_Write(lcd_Command  , 0xB1); 	//Negative Voltage Gamma Control  
+	SPI_Write(lcd_Parameter , 0x00); 
+	SPI_Write(lcd_Parameter , 0x11);
+	SPI_Write(lcd_Parameter , 0x19);
+	SPI_Write(lcd_Parameter , 0x0E);
+	SPI_Write(lcd_Parameter , 0x12);
+	SPI_Write(lcd_Parameter , 0x07);
+	SPI_Write(lcd_Parameter , 0x08);
+	SPI_Write(lcd_Parameter , 0x08);
+	SPI_Write(lcd_Parameter , 0x08);
+	SPI_Write(lcd_Parameter , 0x22);
+	SPI_Write(lcd_Parameter , 0x04);
+	SPI_Write(lcd_Parameter , 0x11);
+	SPI_Write(lcd_Parameter , 0x11);
+	SPI_Write(lcd_Parameter , 0xa9);
+	SPI_Write(lcd_Parameter , 0x32);
+	SPI_Write(lcd_Parameter , 0x18);
+
+	SPI_Write(lcd_Command  , 0xFF);
+	SPI_Write(lcd_Parameter , 0x77);
+	SPI_Write(lcd_Parameter , 0x01);
+	SPI_Write(lcd_Parameter , 0x00);
+	SPI_Write(lcd_Parameter , 0x00);
+	SPI_Write(lcd_Parameter , 0x11);
+
+	SPI_Write(lcd_Command  , 0xB0);   
+	SPI_Write(lcd_Parameter , 0x60);
+	 
+	SPI_Write(lcd_Command  , 0xB1); 	//VCOM amplitude setting  
+	SPI_Write(lcd_Parameter , 0x32); 
+	  
+	SPI_Write(lcd_Command  , 0xB2); 	//VGH Voltage setting  
+	SPI_Write(lcd_Parameter , 0x07);	//12V
+
+	SPI_Write(lcd_Command  , 0xB3);
+	SPI_Write(lcd_Parameter , 0x80);
+
+	SPI_Write(lcd_Command  , 0xB5); 	//VGL Voltage setting  
+	SPI_Write(lcd_Parameter , 0x49);	//-8.3V
+
+	SPI_Write(lcd_Command  , 0xB7);
+	SPI_Write(lcd_Parameter , 0x85);
+
+	SPI_Write(lcd_Command  , 0xB8);
+	SPI_Write(lcd_Parameter , 0x21);
+
+//	SPI_Write(lcd_Command  , 0xC0);
+//	SPI_Write(lcd_Parameter , 0x09);
+	
+	SPI_Write(lcd_Command  , 0xC1);
+	SPI_Write(lcd_Parameter , 0x78);
+
+	SPI_Write(lcd_Command  , 0xC2);
+	SPI_Write(lcd_Parameter , 0x78);
+	
+	SPI_Write(lcd_Command  , 0xE0);
+	SPI_Write(lcd_Parameter , 0x00);
+	SPI_Write(lcd_Parameter , 0x1b);
+	SPI_Write(lcd_Parameter , 0x02);
+
+	SPI_Write(lcd_Command  , 0xE1);
+	SPI_Write(lcd_Parameter , 0x08);	
+	SPI_Write(lcd_Parameter , 0xA0);
+	SPI_Write(lcd_Parameter , 0x00);	
+	SPI_Write(lcd_Parameter , 0x00);
+	SPI_Write(lcd_Parameter , 0x07);	
+	SPI_Write(lcd_Parameter , 0xA0);
+	SPI_Write(lcd_Parameter , 0x00);	
+	SPI_Write(lcd_Parameter , 0x00);	
+	SPI_Write(lcd_Parameter , 0x00);
+	SPI_Write(lcd_Parameter , 0x44);
+	SPI_Write(lcd_Parameter , 0x44);
+
+	SPI_Write(lcd_Command  , 0xE2);
+	SPI_Write(lcd_Parameter , 0x11);	
+	SPI_Write(lcd_Parameter , 0x11);	  
+	SPI_Write(lcd_Parameter , 0x44);	
+	SPI_Write(lcd_Parameter , 0x44);	
+	SPI_Write(lcd_Parameter , 0xed);	
+	SPI_Write(lcd_Parameter , 0xa0);	
+	SPI_Write(lcd_Parameter , 0x00);	
+	SPI_Write(lcd_Parameter , 0x00);	
+	SPI_Write(lcd_Parameter , 0xec);	
+	SPI_Write(lcd_Parameter , 0xa0);	
+	SPI_Write(lcd_Parameter , 0x00);	
+	SPI_Write(lcd_Parameter , 0x00);	
+
+	SPI_Write(lcd_Command  , 0xE3);
+	SPI_Write(lcd_Parameter , 0x00);
+	SPI_Write(lcd_Parameter , 0x00);
+	SPI_Write(lcd_Parameter , 0x11);
+	SPI_Write(lcd_Parameter , 0x11);
+
+	SPI_Write(lcd_Command  , 0xE4);
+	SPI_Write(lcd_Parameter , 0x44);
+	SPI_Write(lcd_Parameter , 0x44);
+
+	SPI_Write(lcd_Command  , 0xE5);		
+	SPI_Write(lcd_Parameter , 0x0a);	
+	SPI_Write(lcd_Parameter , 0xe9);	
+	SPI_Write(lcd_Parameter , 0xd8);
+	SPI_Write(lcd_Parameter , 0xA0);
+	SPI_Write(lcd_Parameter , 0x0c);	
+	SPI_Write(lcd_Parameter , 0xeb);	
+	SPI_Write(lcd_Parameter , 0xd8);
+	SPI_Write(lcd_Parameter , 0xA0);
+	SPI_Write(lcd_Parameter , 0x0e);
+	SPI_Write(lcd_Parameter , 0xed);	
+	SPI_Write(lcd_Parameter , 0xd8);
+	SPI_Write(lcd_Parameter , 0xA0);
+	SPI_Write(lcd_Parameter , 0x10);
+	SPI_Write(lcd_Parameter , 0xef);	
+	SPI_Write(lcd_Parameter , 0xd8);
+	SPI_Write(lcd_Parameter , 0xA0);
+
+	SPI_Write(lcd_Command  , 0xE6);
+	SPI_Write(lcd_Parameter , 0x00);
+	SPI_Write(lcd_Parameter , 0x00);
+	SPI_Write(lcd_Parameter , 0x11);
+	SPI_Write(lcd_Parameter , 0x11);
+
+	SPI_Write(lcd_Command  , 0xE7);
+	SPI_Write(lcd_Parameter , 0x44);
+	SPI_Write(lcd_Parameter , 0x44);
+
+	SPI_Write(lcd_Command  , 0xE8);		
+	SPI_Write(lcd_Parameter , 0x09);	
+	SPI_Write(lcd_Parameter , 0xe8);	
+	SPI_Write(lcd_Parameter , 0xd8);
+	SPI_Write(lcd_Parameter , 0xa0);
+	SPI_Write(lcd_Parameter , 0x0b);	
+	SPI_Write(lcd_Parameter , 0xea);	
+	SPI_Write(lcd_Parameter , 0xd8); 
+	SPI_Write(lcd_Parameter , 0xa0);
+	SPI_Write(lcd_Parameter , 0x0d);	
+	SPI_Write(lcd_Parameter , 0xec);	
+	SPI_Write(lcd_Parameter , 0xd8);
+	SPI_Write(lcd_Parameter , 0xa0);
+	SPI_Write(lcd_Parameter , 0x0f);	
+	SPI_Write(lcd_Parameter , 0xee);	
+	SPI_Write(lcd_Parameter , 0xd8);
+	SPI_Write(lcd_Parameter , 0xA0);
+
+	SPI_Write(lcd_Command  , 0xEB);
+	SPI_Write(lcd_Parameter , 0x02); 	
+	SPI_Write(lcd_Parameter , 0x00);
+	SPI_Write(lcd_Parameter , 0xE4);
+	SPI_Write(lcd_Parameter , 0xE4);
+	SPI_Write(lcd_Parameter , 0x88);
+	SPI_Write(lcd_Parameter , 0x00);
+	SPI_Write(lcd_Parameter , 0x40);  
+
+	SPI_Write(lcd_Command  , 0xEC);
+	SPI_Write(lcd_Parameter , 0x3C); 	
+	SPI_Write(lcd_Parameter , 0x00);
+
+	SPI_Write(lcd_Command  , 0xED);  
+	SPI_Write(lcd_Parameter , 0xab); 
+	SPI_Write(lcd_Parameter , 0x89);  
+	SPI_Write(lcd_Parameter , 0x76); 	
+	SPI_Write(lcd_Parameter , 0x54); 		
+	SPI_Write(lcd_Parameter , 0x02); 	
+	SPI_Write(lcd_Parameter , 0xff); 	
+	SPI_Write(lcd_Parameter , 0xff); 	
+	SPI_Write(lcd_Parameter , 0xff); 
+	SPI_Write(lcd_Parameter , 0xff);  
+	SPI_Write(lcd_Parameter , 0xff); 	
+	SPI_Write(lcd_Parameter , 0xff); 	
+	SPI_Write(lcd_Parameter , 0x20); 	
+	SPI_Write(lcd_Parameter , 0x45); 	
+	SPI_Write(lcd_Parameter , 0x67); 
+	SPI_Write(lcd_Parameter , 0x98); 
+	SPI_Write(lcd_Parameter , 0xba); 
+	
+	SPI_Write(lcd_Command  , 0xFF);
+	SPI_Write(lcd_Parameter , 0x77);
+	SPI_Write(lcd_Parameter , 0x01);
+	SPI_Write(lcd_Parameter , 0x00);
+	SPI_Write(lcd_Parameter , 0x00);
+	SPI_Write(lcd_Parameter , 0x13);
+
+	SPI_Write(lcd_Command  , 0xE5);
+	SPI_Write(lcd_Parameter , 0xE4);
+
+	SPI_Write(lcd_Command  , 0xFF);
+	SPI_Write(lcd_Parameter , 0x77);
+	SPI_Write(lcd_Parameter , 0x01);
+	SPI_Write(lcd_Parameter , 0x00);
+	SPI_Write(lcd_Parameter , 0x00);
+	SPI_Write(lcd_Parameter , 0x00);
+	
+	SPI_Write(lcd_Command , 0x35); 
+	SPI_Write(lcd_Parameter , 0x00);//0 8
+	
+	SPI_Write(lcd_Command , 0x36); 
+	SPI_Write(lcd_Parameter , 0x00);//0 8
+	
+	SPI_Write(lcd_Command  , 0x3A);
+	SPI_Write(lcd_Parameter , 0x60);
+	
+	SPI_Write(lcd_Command  , 0x11);
+	Delay_ms(120);
+	
+	SPI_Write(lcd_Command  , 0x29);
+	SPI_Write(lcd_Command  , 0x21);

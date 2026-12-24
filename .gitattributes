@@ -1,0 +1,8 @@
+* text=auto
+*.stl binary
+*.step binary
+*.epro2 binary
+*.zip binary
+*.pdf binary
+*.jpg binary
+*.uf2 binary
