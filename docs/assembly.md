@@ -88,6 +88,10 @@ Sau đó in năm file trong `case/print`:
 
 Sấy cuộn PETG trước khi in để lưới tổ ong không bị tơ nhựa.
 
+- Đợi bàn nguội hẳn rồi mới gỡ khung trước. Thanh ngăn giữa màn hình và bàn phím chỉ rộng 2.1 mm, đoạn giữa dày 1.0 mm (cáp chui bên dưới), nên gỡ từ hai cạnh dài, đừng nạy ở thanh này. Lắp xong thì màn hình và bàn phím đỡ nó.
+- Gờ quanh lỗ jack và USB-C sạc có chỗ chỉ dày 0.5 mm, tức một đường nhựa. Đừng dùng đầu phun lớn hơn 0.4 mm.
+- `tru_do` và `nut_bam` nhỏ nên lớp in không kịp nguội: in chung với `vach_pin`, hoặc giảm tốc độ.
+
 In xong thì ép ba ốc cấy nhiệt: hai `tru_do` và cột ở góc dưới của `vo_sau`.
 
 ---
