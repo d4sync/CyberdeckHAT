@@ -143,7 +143,7 @@ The design is finished and checked on the computer. **No board has been manufact
 | Design rules | EasyEDA Pro rule check, 0 errors |
 | Current, voltage drop, heat | calculated on the real copper |
 | Fit | 3D collision check against the Pi 5 with Active Cooler |
-| Case | no collisions, prints without supports, honeycomb vents |
+| Case | no collisions, prints without supports |
 
 | Still to do | |
 |---|---|

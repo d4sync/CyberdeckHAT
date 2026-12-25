@@ -74,15 +74,14 @@ J1_X, J1_IN, J1_FLOOR, J1_Z = (35.7, 50.3), -136.6, -137.45, (-5.5, -0.1)   # z 
 J1_WEDGE = 0.85                                      # chan vat 45 duoi vanh
 J1_POCKET_Z = -5.0                                   # day hoc phich trong vanh (vo phich toi da xuong toi -5.0)
 
-# --- thong gio: to ong ---
-HEX_AF, HEX_RIB = 2.2, 0.9          # to ong: be ngang luc giac, thanh giua (2 duong nhua 0.45)
-INTAKE_TB_X, INTAKE_TB_Z = (41.0, 62.0), (-9.3, -1.3)   # tren dai luoi cua khung truoc
-INTAKE_X = (6.9, 37.4)                                  # tren vo sau: noi tiep dung luoi cua khung truoc, bo trong mot o o duong ghep
-SIDE_AF, SIDE_RIB = 2.5, 0.9                            # to ong o mep phai va nap lung
-SIDE_ZC, SIDE_ROWS = -7.8, 5                            # mep phai: 5 hang quanh z nay
-SIDE_Y, SIDE_HOT = (-90.5, -5.0), (-54.5, -4.6)         # tu y -54.5 tro xuong (duoi cac nut) chi giu hang thap hon z -4.6
-FAN_ROWS, SPK_ROWS = (4, 5, 6, 7, 6, 5, 4), (3, 4, 5, 4, 5, 4, 5, 4, 3)     # so o moi hang: luc giac lon cho quat, luc giac dai cho loa
-SPK_C = (73.7, -101.5)
+# --- thong gio: khe bo tron cho cac mep va loa, to ong chi dung mot cho lam diem nhan (luoi quat o lung) ---
+SLOT, PITCH = 2.2, 10/3             # khe rong 2.2, buoc 3.33: ba khe cho moi nut bam (nut cach nhau 10)
+INTAKE_X0, INTAKE_N, INTAKE_SKIP = 59.63, 16, 6         # mep tren: mot luoi khe tu phai sang trai, trung tam HDMI 0 va HDMI 1; bo khe thu 6 o duong ghep
+INTAKE_Z = (-8.7, -1.5)
+EXH_N, EXH_Z = 13, (-15.0, -0.6)                        # mep phai, canh cooler: 13 khe doi xung qua khe the nho
+HOT_N, HOT_Z = 9, (-15.0, -5.2)                         # mep phai, duoi ba nut: 9 khe doi xung qua nut giua, cung day voi cum tren
+FAN_ROWS, FAN_AF, FAN_RIB = (3, 4, 5, 4, 3), 3.5, 1.0   # luc giac lon 19 o cho quat
+SPK_C, SPK_N, SPK_L, SPK_PITCH = (73.7, -101.5), 7, 16.0, 3.4
 FAN, FAN_C, FAN_PITCH = 25.0, (73.7, -73.5), 20.0   # [DOAN] lo vit quat 25 mm cach nhau 20
 SUG = J["suggested_structure_already_checked_free"]
 SPK, RIB_R = SUG["speaker_20x30"], SUG["rib_right"]
@@ -160,29 +159,27 @@ def conn_wire(name, at, c):
     if name.startswith("hdmi"): return hdmi_wire(name, at, c)
     return rr_wire("XZ", at, PO[name]["connector_bbox"], R_CONN[name], c)
 
-def hexes(u0, u1, w0, w1, af=HEX_AF, rib=HEX_RIB):
-    """Tam cac luc giac trong o [u0,u1] x [w0,w1]: hang so le nhau, hang ngoai cung dai hon, can giua. Dinh nhon theo w"""
-    p, h = af+rib, af/math.cos(math.pi/6)
-    rows = int((w1-w0-h)/(p*math.cos(math.pi/6))+1e-6)+1; n = int((u1-u0-af)/p+1e-6)+1; out = []
-    for j in range(rows):
-        k = n-(j+rows//2) % 2 if rows > 1 else n
-        for i in range(k): out.append(((u0+u1)/2+(i-(k-1)/2)*p, (w0+w1)/2+(j-(rows-1)/2)*p*math.cos(math.pi/6)))
+def slot_x(y, z0, z1, x0, x1):
+    """Khe dung bo tron hai dau, xuyen theo x (mep phai)"""
+    return cq.Workplane("YZ", origin=(x0, y, (z0+z1)/2)).slot2D(z1-z0, SLOT, 90).extrude(x1-x0)
+
+def slot_y(x, z0, z1, y0, y1):
+    return cq.Workplane("XZ", origin=(x, y1, (z0+z1)/2)).slot2D(z1-z0, SLOT, 90).extrude(y1-y0)
+
+def slot_z(x0, x1, y, z0, z1):
+    """Khe nam ngang xuyen nap lung"""
+    return cq.Workplane("XY", origin=((x0+x1)/2, y, z0)).slot2D(x1-x0, SLOT, 0).extrude(z1-z0)
+
+def intake(front):
+    """Khe mep tren: cung mot luoi cho dai luoi khung truoc (front) va vo sau"""
+    out = None
+    for i in (range(INTAKE_SKIP) if front else range(INTAKE_SKIP+1, INTAKE_N)):
+        q = slot_y(INTAKE_X0-i*PITCH, *INTAKE_Z, YI1-0.5, YO1+1); out = q if out is None else out.union(q)
     return out
 
-def hex_pts(c, af=HEX_AF):
+def hex_pts(c, af):
     r = af/2/math.cos(math.pi/6)
     return [(c[0]+r*math.sin(k*math.pi/3), c[1]+r*math.cos(k*math.pi/3)) for k in range(6)]
-
-def hex_y(cells, y0, y1):
-    """Luoi to ong xuyen theo y (thanh tren / duoi); dinh nhon huong z nen in dung khong can support"""
-    w = cq.Workplane("XZ", origin=(0, y1, 0))
-    for c in cells: w = w.polyline(hex_pts(c)).close()
-    return w.extrude(y1-y0)
-
-def hex_x(cells, x0, x1, af):
-    w = cq.Workplane("YZ", origin=(x0, 0, 0))
-    for c in cells: w = w.polyline(hex_pts(c, af)).close()
-    return w.extrude(x1-x0)
 
 def hex_z(cells, z0, z1, af):
     w = cq.Workplane("XY", origin=(0, 0, z0))
@@ -193,20 +190,6 @@ def patch(c, rows, af, rib):
     """Mang to ong: so o moi hang cho truoc, can giua tai c"""
     p, h = af+rib, (af+rib)*math.cos(math.pi/6)
     return [(c[0]+(i-(k-1)/2)*p, c[1]+(j-(len(rows)-1)/2)*h) for j, k in enumerate(rows) for i in range(k)]
-
-def side_cells(zc, half):
-    """Mep phai: mot luoi lien tu cum nut toi goc tren, tranh nut bam va hom the nho"""
-    p, h = SIDE_AF+SIDE_RIB, (SIDE_AF+SIDE_RIB)*math.cos(math.pi/6); v = SIDE_AF/2/math.cos(math.pi/6); out = []
-    n = int((SIDE_Y[1]-SIDE_Y[0]-SIDE_AF)/p)+1; y0 = (SIDE_Y[0]+SIDE_Y[1])/2-(n-1)/2*p
-    for j in range(SIDE_ROWS):
-        z = SIDE_ZC+(j-(SIDE_ROWS-1)/2)*h
-        for i in range(n-j % 2):
-            y = y0+(i+(j % 2)/2)*p
-            if y-SIDE_AF/2 < SIDE_HOT[0] and z+v > SIDE_HOT[1]: continue
-            dy = max(0.0, SD_FLAT[0]-y, y-SD_FLAT[1]); dz = z-zc
-            if math.hypot(dy, dz) < half+v+0.8: continue
-            out.append((y, z))
-    return out
 
 def kb_window(z0, z1):
     """Cua so theo lop tren cua ban phim (silk), noi ra GAP_OPEN. Hai goc duoi la hai cung tron theo silk, doi xung"""
@@ -308,10 +291,7 @@ def vo_sau():
     s = s.union(bx(*TB_PAD_X, TB_IN_BACK, YI1+0.1, Z_IN-0.1, TB_Z))
     for a, b in TB_FINS: s = s.union(bx(a, b, TB_IN_BACK, YI1-TB_FIT, TB_Z-1, TB_PAD_TOP-0.5))
     s = s.cut(tool_top())
-    P, c0 = HEX_AF+HEX_RIB, hexes(*INTAKE_TB_X, *INTAKE_TB_Z)     # cung mot luoi voi khung truoc
-    cells = [(x-k*P, z) for x, z in c0 for k in range(0, 24)]
-    cells = sorted({(round(x, 4), round(z, 4)) for x, z in cells if INTAKE_X[0] < x-HEX_AF/2 and x+HEX_AF/2 < INTAKE_X[1]})
-    s = s.cut(hex_y(cells, YI1-0.5, YO1+1))
+    s = s.cut(intake(False))
 
     # --- mep duoi: jack (vanh nua duoi, khe 6.0 ho len duong ghep), USB-C sac, LED sac
     yf = JACK_FLOOR+JACK_RIM
@@ -335,7 +315,11 @@ def vo_sau():
     grip = cq.Workplane(obj=cq.Solid.makeCylinder(SD_R, y1-y0, cq.Vector(ax, y0, zc), cq.Vector(0, 1, 0)))
     for y in SD_FLAT: grip = grip.union(cq.Workplane("XY").sphere(SD_R).translate((ax, y, zc)))
     s = s.cut(grip)
-    s = s.cut(hex_x(side_cells(zc, math.sqrt(SD_R**2-(SD_R-SD_GRIP)**2)), XI1-0.5, XO1+1, SIDE_AF))
+    ym = (y0+y1)/2; half2 = SD_R**2-(SD_R-SD_GRIP)**2
+    for k in range(EXH_N):                                # khe ngay tren hom the nho ngan lai, chua mot gan deu quanh hom
+        y = ym+(k-(EXH_N-1)/2)*PITCH; dy = max(0.0, abs(y-ym)-(y1-y0)/2-SLOT/2); hh = half2-dy*dy
+        s = s.cut(slot_x(y, max(EXH_Z[0], zc+math.sqrt(hh)+PITCH-SLOT) if hh > 0 else EXH_Z[0], EXH_Z[1], XI1-0.5, XO1+1))
+    for k in range(HOT_N): s = s.cut(slot_x(BTN["VOL_TRU"]+(k-(HOT_N-1)/2)*PITCH, *HOT_Z, XI1-0.5, XO1+1))
     # --- 3 nut: khe chu T ho len duong ghep
     for y in BTN.values():
         s = s.cut(bx(XI1-0.01, X_FLG, y-FLG_W/2-FIT, y+FLG_W/2+FIT, BTN_Z[0]-FIT, Z_HAT+1))
@@ -343,7 +327,8 @@ def vo_sau():
 
     # --- nap lung: luoi quat phu + 4 lo vit, luoi loa + go dinh vi loa
     fx, fy = FAN_C
-    s = s.cut(hex_z(patch(FAN_C, FAN_ROWS, SIDE_AF, SIDE_RIB)+patch(SPK_C, SPK_ROWS, SIDE_AF, SIDE_RIB), Z_OUT-1, Z_IN+1, SIDE_AF))
+    s = s.cut(hex_z(patch(FAN_C, FAN_ROWS, FAN_AF, FAN_RIB), Z_OUT-1, Z_IN+1, FAN_AF))
+    for k in range(SPK_N): s = s.cut(slot_z(SPK_C[0]-SPK_L/2, SPK_C[0]+SPK_L/2, SPK_C[1]+(k-(SPK_N-1)/2)*SPK_PITCH, Z_OUT-1, Z_IN+1))
     for i in (-1, 1):
         for j in (-1, 1): s = s.cut(csk_back((fx+i*FAN_PITCH/2, fy+j*FAN_PITCH/2), Z_IN+1))
     a0, a1, b0 = RIB_R[1]-0.4, SPK[1]+0.3, SPK[2]-0.3     # ben trai loa da co gan chan vach pin
@@ -409,7 +394,7 @@ def khung_truoc():
     c = K["KEEP_cable_J5"]                                # ranh cho day J5: dai xuong de khung lech ra 2.4 mm, truot vao o do cao TB_SLIDE
     e = c[4]-TB_SLIDE-0.1                                 # day ranh vat 45: in khong bi hut
     tb = tb.cut(prism_yz([(YI1-0.5, 0.2), (c[3], 0.2), (c[3], e), (c[3]-0.6, e-0.6), (YI1, e-0.6), (YI1, e), (YI1-0.5, e)], c[0]-FIT, c[1]+FIT))
-    tb = tb.cut(hex_y(hexes(*INTAKE_TB_X, *INTAKE_TB_Z), YI1-0.5, YO1+1))
+    tb = tb.cut(intake(True))
     f = f.union(tb)
     # --- mep duoi: luoi khep nua tren vanh jack, khoet nong theo hoc jack va USB-C sac
     w = D_JACK_IN/2-0.12                                  # khe hai ben luoi jack: khit hon FIT de khong lo khe

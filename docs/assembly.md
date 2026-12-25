@@ -86,7 +86,7 @@ Sau đó in năm file trong `case/print`:
 | Quạt | 30 tới 50 %, cầu nhựa 100 % |
 | Bù chân voi (elephant foot) | 0.1 tới 0.15 mm |
 
-Sấy cuộn PETG trước khi in để lưới tổ ong không bị tơ nhựa.
+Sấy cuộn PETG trước khi in để khe gió không bị tơ nhựa.
 
 - Đợi bàn nguội hẳn rồi mới gỡ khung trước. Thanh ngăn giữa màn hình và bàn phím chỉ rộng 2.1 mm, đoạn giữa dày 1.0 mm (cáp chui bên dưới), nên gỡ từ hai cạnh dài, đừng nạy ở thanh này. Lắp xong thì màn hình và bàn phím đỡ nó.
 - Gờ quanh lỗ jack và USB-C sạc có chỗ chỉ dày 0.5 mm, tức một đường nhựa. Đừng dùng đầu phun lớn hơn 0.4 mm.

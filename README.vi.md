@@ -141,7 +141,7 @@ Thiết kế đã xong và đã kiểm trên máy tính. **Chưa có board nào 
 | Luật thiết kế | kiểm tra của EasyEDA Pro, 0 lỗi |
 | Dòng, sụt áp, nhiệt | tính trên đồng thật của board |
 | Lắp ghép | thử va chạm 3D với Pi 5 và Active Cooler |
-| Vỏ | không cấn, in không cần support, khe tản nhiệt tổ ong |
+| Vỏ | không cấn, in không cần support |
 
 | Còn phải làm | |
 |---|---|
