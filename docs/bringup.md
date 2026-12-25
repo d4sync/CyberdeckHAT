@@ -365,8 +365,8 @@ Khi chưa có firmware, đầu vào bị giới hạn khoảng 0.9 A nên dòng 
 
 | Cách dùng | 5V_SW liên tục (tổng) | Nhiệt độ phòng |
 |---|---|---|
-| Vỏ có **khe thoát ở mép phải, cạnh lá tản nhiệt của cooler** (x 86, y 8–50, hở khoảng 300 mm²), khe hút ở mép trên và mép trái, khe ở y 60–90 và quạt nhỏ ít nhất 0.25 lít/giây | 3 A | tới 25 °C (mặt phím tính được 48–50 °C, cell 42–43 °C; cần đo trên máy mẫu) |
-| Như trên nhưng không có khe thoát cạnh lá tản nhiệt | 2.5 A | tới 25 °C |
+| Vỏ có **khe thoát ở mép phải, cạnh lá tản nhiệt của cooler** (x 86, y 8–50, hở khoảng 300 mm²), khe hút ở mép trên và mép trái, khe ở y 60–90 và quạt nhỏ ít nhất 0.25 lít/giây, **đã lắp ống gió `ong_gio`** | 3 A | tới 25 °C (mặt phím tính được 48–50 °C, cell 42–43 °C; cần đo trên máy mẫu) |
+| Như trên nhưng không có khe thoát cạnh lá tản nhiệt, hoặc không lắp ống gió | 2.5 A trở xuống, đo nhiệt rồi mới tăng | tới 25 °C |
 | Vỏ kín, hoặc có khe mà không có quạt (chưa có số đo, coi như kín) | 1.5 A | tới 25 °C |
 | Board để hở trên bàn | 4 A | tới 25 °C |
 

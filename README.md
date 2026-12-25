@@ -17,6 +17,7 @@
 <p>
   <a href="#whats-on-the-board">Board</a> ·
   <a href="#from-bare-board-to-finished-machine">Build</a> ·
+  <a href="#the-3d-printed-case">Case</a> ·
   <a href="#guides">Guides</a> ·
   <a href="#files">Files</a> ·
   <a href="#safety">Safety</a> ·
@@ -92,11 +93,36 @@
   <tr><td>2</td><td>screen</td><td>6</td><td>printed posts</td><td>10</td><td>speaker, optional fan</td></tr>
   <tr><td>3</td><td>Q20 keyboard</td><td>7</td><td>Pi 5 with Active Cooler</td><td>11</td><td>side buttons</td></tr>
   <tr><td>4</td><td>CyberdeckHAT</td><td>8</td><td>battery cover</td><td>12</td><td>rear case</td></tr>
+  <tr><td>13</td><td>screws</td><td>14</td><td>air guide</td><td></td><td></td></tr>
 </table>
 
 <p align="center">
   <img src="docs/images/ports.jpg" alt="Ports of the finished machine" width="900" /><br />
   <strong>4. Closed, with every Pi port reachable</strong>
+</p>
+
+## The 3D-printed case
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/images/step1_printed_parts.jpg" alt="The six printed parts of the case" /><br />
+      <strong>Six files, no supports</strong><br />
+      <sub>PETG, at most about 81 g of plastic. Five small test pieces check the fit first</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/images/air_guide.jpg" alt="Air guide over the fins of the Active Cooler" /><br />
+      <strong>Air guide inside</strong><br />
+      <sub>Sits over the fins of the Active Cooler, held between the Pi and the board</sub>
+    </td>
+  </tr>
+</table>
+
+The board sits right above the cooler, so with nothing in between the fan sucks its own hot air back in. The air guide closes that way back and sends the hot air out through the honeycomb on the right edge. In the simulation, the air entering the cooler's fan is then only about 8 °C warmer than the room.
+
+<p align="center">
+  <img src="docs/images/airflow_en.jpg" alt="Cut through the cooler: where the hot air goes without and with the air guide" width="760" /><br />
+  <sub>Calculated for 12 W of heat, not measured on a real machine yet</sub>
 </p>
 
 ## Guides
@@ -144,6 +170,7 @@ The design is finished and checked on the computer. **No board has been manufact
 | Current, voltage drop, heat | calculated on the real copper |
 | Fit | 3D collision check against the Pi 5 with Active Cooler |
 | Case | no collisions, prints without supports |
+| Airflow in the case | simulated with and without the air guide |
 
 | Still to do | |
 |---|---|

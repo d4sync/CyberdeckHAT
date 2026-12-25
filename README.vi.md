@@ -17,6 +17,7 @@
 <p>
   <a href="#trên-board-có-gì">Board</a> ·
   <a href="#từ-board-trần-tới-máy-hoàn-chỉnh">Lắp ráp</a> ·
+  <a href="#vỏ-in-3d">Vỏ</a> ·
   <a href="#tài-liệu">Tài liệu</a> ·
   <a href="#các-file">Các file</a> ·
   <a href="#an-toàn">An toàn</a> ·
@@ -92,11 +93,36 @@
   <tr><td>2</td><td>màn hình</td><td>6</td><td>trụ đỡ in</td><td>10</td><td>loa, quạt phụ tùy chọn</td></tr>
   <tr><td>3</td><td>bàn phím Q20</td><td>7</td><td>Pi 5 và Active Cooler</td><td>11</td><td>nút cạnh</td></tr>
   <tr><td>4</td><td>CyberdeckHAT</td><td>8</td><td>vách che pin</td><td>12</td><td>vỏ sau</td></tr>
+  <tr><td>13</td><td>vít</td><td>14</td><td>ống gió</td><td></td><td></td></tr>
 </table>
 
 <p align="center">
   <img src="docs/images/ports.jpg" alt="Các cổng của máy hoàn chỉnh" width="900" /><br />
   <strong>4. Đóng nắp, vẫn dùng được mọi cổng của Pi</strong>
+</p>
+
+## Vỏ in 3D
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/images/step1_printed_parts.jpg" alt="Sáu chi tiết in của vỏ" /><br />
+      <strong>Sáu file in, không cần support</strong><br />
+      <sub>PETG, tối đa khoảng 81 g nhựa. Kèm năm mảnh nhỏ để in thử độ khít</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/images/air_guide.jpg" alt="Ống gió úp lên lá nhôm của Active Cooler" /><br />
+      <strong>Ống gió bên trong</strong><br />
+      <sub>Úp lên lá nhôm của Active Cooler, kẹp giữa Pi và board</sub>
+    </td>
+  </tr>
+</table>
+
+Board nằm sát ngay trên cooler, nên nếu để trống thì quạt sẽ hút lại chính gió nóng nó vừa thổi ra. Ống gió chặn đường quay lại đó và đưa gió nóng ra lưới tổ ong ở mép phải. Theo mô phỏng, khí vào quạt cooler khi đó chỉ nóng hơn phòng khoảng 8 °C.
+
+<p align="center">
+  <img src="docs/images/airflow_vi.jpg" alt="Mặt cắt qua cooler: gió nóng đi đâu khi không có và khi có ống gió" width="760" /><br />
+  <sub>Kết quả tính toán với 12 W nhiệt, chưa đo trên máy thật</sub>
 </p>
 
 ## Tài liệu
@@ -142,6 +168,7 @@ Thiết kế đã xong và đã kiểm trên máy tính. **Chưa có board nào 
 | Dòng, sụt áp, nhiệt | tính trên đồng thật của board |
 | Lắp ghép | thử va chạm 3D với Pi 5 và Active Cooler |
 | Vỏ | không cấn, in không cần support |
+| Luồng khí trong vỏ | mô phỏng, có và không có ống gió |
 
 | Còn phải làm | |
 |---|---|

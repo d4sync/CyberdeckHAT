@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""VO IN 3D CHO CYBERDECK, BAN 5 (CyberHAT + Raspberry Pi 5 + 2 pin 605080) - CadQuery, don vi mm.
+"""VO IN 3D CHO CYBERDECK, BAN 7 (CyberHAT + Raspberry Pi 5 + 2 pin 605080) - CadQuery, don vi mm.
 He truc: nhin tu phia man hinh, x sang phai, y len tren, z huong ve nguoi dung.
 Chay:  python vo_cyberdeck.py   (can kich_thuoc.json cung thu muc; doc_step.py va
 cyberhat_lap_rap.step chi can cho file lap_rap_day_du.step)
@@ -84,6 +84,12 @@ HEX_AF, HEX_RIB = 3.5, 0.9          # o luc giac, gan giua = 2 duong nhua 0.45
 FAN_ROWS = (3, 4, 5, 4, 3)          # luc giac lon 19 o cho quat
 SPK_C, SPK_N, SPK_L, SPK_PITCH = (73.7, -101.5), 7, 16.0, 3.4
 FAN, FAN_C, FAN_PITCH = 25.0, (73.7, -73.5), 20.0   # [DOAN] lo vit quat 25 mm cach nhau 20
+# --- ong gio: in roi, kep giua Pi va board; don khi nong sau la nhom ra mep phai, khong cho quat cooler hut lai ---
+DUCT_T, DUCT_LID = 0.9, (-1.55, -0.75)
+DUCT_X, DUCT_XE = (57.1, 86.1), 77.5                    # man chan canh quat; vach canh cong USB-C cua Pi
+DUCT_XH = 79.2                                          # header cua Pi toi x 79.0
+DUCT_Y0, DUCT_Y1, DUCT_YE = -49.1, -7.4, -55.95         # canh header J4; phia cong HDMI; vach kin canh header
+DUCT_RIBS = (62.95, 69.75, 76.5)                        # gan ep gio di xuyen qua la nhom (dinh la z -5.31)
 SUG = J["suggested_structure_already_checked_free"]
 SPK, RIB_R = SUG["speaker_20x30"], SUG["rib_right"]
 
@@ -473,6 +479,20 @@ def tru_do(p):
             .cut(cyl(*p, D_INSERT, h-1, h+L_INSERT)).cut(cone(*p, D_INSERT+0.8, h, D_INSERT, h+0.5)))
 
 
+# ===================== F. ONG GIO =====================
+def ong_gio():
+    t, (z0, z1), (x0, x1), xe = DUCT_T, DUCT_LID, DUCT_X, DUCT_XE; y0, y1, ye = DUCT_Y0, DUCT_Y1, DUCT_YE
+    g = bx(x0, x1, y0, y1, z0, z1).union(bx(xe, x1, y1-0.1, -0.8, z0, z1)).union(bx(DUCT_XH, x1, ye, y0+0.1, z0, z1))      # nap
+    g = g.union(bx(x0, x0+t, y0, -17.05, -5.45, z1)).union(bx(x0, x0+t, -17.1, y1, -12.45, z1))                       # man chan: dung tren mep khung quat, roi xuong gan de nhom
+    g = g.union(bx(x0, xe+t, y1-t, y1, -12.6, z1)).union(bx(x0+t, 77.4, y1-t, y1, -14.9, -12.5)).union(bx(xe, xe+t, y1-t, -0.8, -11.9, z1))      # vach phia cong HDMI, USB-C
+    g = g.union(bx(DUCT_XH, x1, ye, ye+t, -15.1, z1))                                                                    # vach kin tu header toi thanh may
+    for x in DUCT_RIBS: g = g.union(bx(x-t/2, x+t/2, y0, y1, -5.1, z1))
+    x, y = PI_HOLES[3]; ring = lambda top, xa: cyl(x, y, 5.8+2*0.15+2*t, -15.1, top).intersect(bx(xa, x1, ye-2, y+5, -16, 0))
+    g = g.union(ring(z0+0.1, DUCT_XH)).union(ring(z1, 81.0)).union(bx(DUCT_XH, 82, -56.2, -55.5, z0, z1))      # om quanh tru do 82,-53, dinh chac vao nap
+    g = g.intersect(bx(x0, x1, ye-2, -0.8, -16, 0).edges("|Z and >X and >Y").fillet(R_IN-0.4))                              # goc theo goc trong cua vo
+    g = g.cut(cyl(x, y, 5.8+2*0.15, -16, 0)).cut(cyl(82, -4, 4.5+0.5, -16, 0))
+    return g
+
 # ===================== OC VIT (chi de xem / kiem tra) =====================
 def oc_vit():
     out = {}
@@ -495,10 +515,11 @@ def build():
     d = {"khung_truoc": khung_truoc(), "vo_sau": vo_sau(), "vach_pin": vach_pin()}
     for n in BTN: d["nut_"+n] = nut_bam(n)
     for i, p in enumerate(PI_HOLES[2:]): d["tru_do_%d" % (i+1)] = tru_do(p)
+    d["ong_gio"] = ong_gio()
     return {k: v.combine().val() if hasattr(v.val(), "Solids") else v.val() for k, v in d.items()}
 
 COL = {"khung_truoc": (.93, .55, .22), "vo_sau": (.96, .76, .52), "vach_pin": (.80, .40, .20), "nut": (.20, .55, .85), 
-       "tru_do": (.55, .35, .75), "vit": (.55, .57, .6), "tru_ren": (.93, .93, .9), "dai": (.55, .57, .6),
+       "tru_do": (.55, .35, .75), "ong_gio": (.35, .72, .78), "vit": (.55, .57, .6), "tru_ren": (.93, .93, .9), "dai": (.55, .57, .6),
        "HAT": (.10, .40, .24), "PI": (.60, .64, .70), "BAT": (.95, .78, .22), "LCD": (.13, .15, .2), "LCD_active_area": (.27, .5, .83), "KEYBOARD": (.25, .24, .28), "KEYBOARD_rim": (.55, .56, .62)}
 def color(n):
     return COL[max((k for k in COL if n.startswith(k)), key=len)]
@@ -514,7 +535,7 @@ def export(d, out="."):
     comp = lambda pre: cq.Compound.makeCompound([s for n, s in d.items() if n.startswith(pre)])
     parts = {"khung_truoc": to_bed(flip(d["khung_truoc"])), "vo_sau": to_bed(d["vo_sau"]),
              "vach_pin": to_bed(flip(d["vach_pin"])), "nut_bam": to_bed(comp("nut_")),
-             "tru_do": to_bed(comp("tru_do"))}
+             "tru_do": to_bed(comp("tru_do")), "ong_gio": to_bed(flip(d["ong_gio"]))}
     # dai do lien ban in cho go vach trai cua vach pin (go nay cach ban 0.9): cao 0.7, cach go 0.2, in xong be bo
     v = flip(d["vach_pin"]).BoundingBox(); j = J["partition_free_box_for_jack_J11"]
     strip = flip(bx(VP_X0, VP_X0+VP_T, VP_Y0+0.8, j[3]-0.4, VP_Z[1]-0.7, VP_Z[1]).val())

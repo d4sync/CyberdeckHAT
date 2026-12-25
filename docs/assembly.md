@@ -15,7 +15,7 @@ Cả máy 92 × 143.8 × 24.8 mm. Ảnh dưới đây dựng từ file 3D thật
 | 4 | board CyberdeckHAT | 11 | `nut_bam` ba nút cạnh |
 | 5 | trụ đồng và trụ nylon M2.5 | 12 | `vo_sau` vỏ sau |
 | 6 | `tru_do` trụ đỡ in | 13 | vít lưng |
-| 7 | Raspberry Pi 5 và Active Cooler | | |
+| 7 | Raspberry Pi 5 và Active Cooler | 14 | `ong_gio` ống gió, úp lên lá nhôm của cooler |
 
 ---
 
@@ -41,6 +41,7 @@ Tọa độ (x, y) tính bằng mm từ góc trên trái của board, nhìn từ
 
 - Hai cell LiPo **605080** (6 × 50 × 80 mm, 1S 3.7 V, 3000 mAh) có mạch bảo vệ riêng. Đọc [battery.md](battery.md) trước khi mua.
 - Màng PET hoặc Kapton dày từ 0.1 mm, băng dẫn điện, keo hai mặt mỏng cho màn hình và bàn phím.
+- Một dải băng Kapton khoảng 50 × 4 mm, chỉ cần khi header bạn mua hở chân trần ở giữa (xem bước 5).
 - Header cái 2 × 20 thân cao **11 tới 12.9 mm** cho J4. Loại thân 8.9 mm quá ngắn, chân Pi không ăn đủ.
 
 ---
@@ -61,9 +62,9 @@ Bàn phím Q20 có hai lớp. Lớp dưới có rìa và tai ốc nhô ra ở ph
 
 ![Rìa dưới của bàn phím trước và sau khi có khung](images/keyboard_lip.jpg)
 
-Sau đó in năm file trong `case/print`:
+Sau đó in sáu file trong `case/print`:
 
-![Năm chi tiết in](images/step1_printed_parts.jpg)
+![Sáu chi tiết in](images/step1_printed_parts.jpg)
 
 | File | Ghi chú |
 |---|---|
@@ -72,10 +73,12 @@ Sau đó in năm file trong `case/print`:
 | `vach_pin.stl` | có dải đỡ mỏng 16 mm ở cạnh trái, in xong bẻ bỏ rồi dũa sạch |
 | `nut_bam.stl` | đủ ba nút, bật brim |
 | `tru_do.stl` | đủ hai trụ, bật brim cho khỏi đổ |
+| `ong_gio.stl` | nắp phẳng úp xuống; in **màu đen** để nhìn qua tổ ong không thấy lộ |
 
 - File đã đặt sẵn đúng chiều. **Tắt support** cho mọi file.
 - Nên dùng **PETG đen nhám (matte)** trên tấm PEI nhám: mặt trước và mặt lưng úp xuống bàn nên ăn vân sần của tấm. Máy hay phơi nắng thì dùng ASA. Không dùng PLA vì mềm từ khoảng 55 °C. Tránh nhựa pha sợi carbon vì có thể cản sóng Wi-Fi.
 - Vách pin nên dùng nhựa chống cháy V-0.
+- Ống gió nên dùng ASA hoặc ABS nếu có: gió qua đó nóng hơn phòng khoảng 30 °C, có chỗ tới 50 °C. PETG chịu được khi phòng mát, nhưng dễ mềm nếu máy chạy nặng lâu dưới trời nóng.
 
 | Cài đặt cho PETG | Giá trị |
 |---|---|
@@ -142,15 +145,17 @@ In xong thì ép ba ốc cấy nhiệt: hai `tru_do` và cột ở góc dưới 
 1. Luồn cáp màn hình qua khe ngang, cắm vào J7, đẩy hết cỡ rồi mới gập khóa.
 2. Dán màn hình vào ô trên của khung. Mặt kính phải phẳng với mặt khung.
 
-### Bước 5: cắm Pi 5
+### Bước 5: ống gió và Pi 5
 
-![Cắm Pi 5 vào J4 cùng hai trụ đỡ in](images/step6_pi5.jpg)
+![Đặt ống gió rồi cắm Pi 5 vào J4 cùng hai trụ đỡ in](images/step6_pi5.jpg)
 
 1. Kiểm 5 V trên board đã xả hết (dưới 0.5 V).
-2. Đặt hai `tru_do` vào hai lỗ phía dưới của Pi.
-3. Ấn Pi thẳng xuống J4. **Đếm lại cho đúng hàng chân**: lệch một hàng là 5 V vào chân 3.3 V và hỏng Pi.
-4. Board phải nằm sát nóc hai khối USB. HDMI và USB-C tự lọt vào nửa lỗ của khung.
-5. Nối dây J5 tới pad nút nguồn J2 của Pi. Cắm dây USB từ J8 tới cổng USB 2.0 của Pi. **Dây này phải cắt bỏ sợi VBUS đỏ.**
+2. Úp mặt máy xuống. Đặt `ong_gio` lên mặt lưng board: mặt phẳng áp vào board, lỗ tròn lồng vào trụ nylon (82, 4). Không cần keo hay vít.
+3. Nếu header J4 hở chân trần giữa hai thân nhựa, dán dải Kapton dọc phía header hướng ra pin, để gió nóng không lọt qua hàng chân.
+4. Đặt hai `tru_do` vào hai lỗ phía dưới của Pi. Trụ ở (82, 53) phải lọt vào vòng ôm của ống gió.
+5. Ấn Pi thẳng xuống J4. **Đếm lại cho đúng hàng chân**: lệch một hàng là 5 V vào chân 3.3 V và hỏng Pi.
+6. Board phải nằm sát nóc hai khối USB. HDMI và USB-C tự lọt vào nửa lỗ của khung. Ống gió nằm gọn trên lá nhôm và không đè lên quạt cooler.
+7. Nối dây J5 tới pad nút nguồn J2 của Pi. Cắm dây USB từ J8 tới cổng USB 2.0 của Pi. **Dây này phải cắt bỏ sợi VBUS đỏ.**
 
 ### Bước 6: cắm dây
 
@@ -178,7 +183,14 @@ In xong thì ép ba ốc cấy nhiệt: hai `tru_do` và cột ở góc dưới 
 - Bấm từng nút, phải có tiếng tách và tự nảy lại.
 - Cắm thử từng phích vào mọi cổng, và cắm rút thẻ nhớ.
 - Áp tay lên lưng máy: không được có chỗ nào phồng. Phồng là pin đang bị ép.
-- Chạy tải nặng 10 phút, sờ mặt phím và lưng máy, đọc nhiệt độ pin.
+- Chạy tải nặng 10 phút, sờ mặt phím và lưng máy, đọc nhiệt độ pin. Gió nóng phải thổi ra ở lưới tổ ong mép phải.
+- Đọc nhiệt độ Pi bằng `vcgencmd measure_temp`.
+
+### Ống gió để làm gì
+
+![Gió nóng đi đâu khi không có và khi có ống gió](images/airflow_vi.jpg)
+
+Board nằm sát ngay trên cooler. Không có ống gió thì gió nóng gặp thành vỏ, chạy ngược theo khe sát board và bị quạt hút lại. Ống gió bịt đường đó, nên gió nóng phải đi ra tổ ong. Theo mô phỏng với 12 W nhiệt, khí vào quạt cooler nóng hơn phòng khoảng 8 °C khi có ống gió, còn không có thì trên 30 °C và vẫn đang tăng khi dừng tính. Chưa đo trên máy thật.
 
 ## 6. Mở máy
 
