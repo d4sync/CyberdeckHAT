@@ -74,13 +74,14 @@ J1_X, J1_IN, J1_FLOOR, J1_Z = (35.7, 50.3), -136.6, -137.45, (-5.5, -0.1)   # z 
 J1_WEDGE = 0.85                                      # chan vat 45 duoi vanh
 J1_POCKET_Z = -5.0                                   # day hoc phich trong vanh (vo phich toi da xuong toi -5.0)
 
-# --- thong gio: khe bo tron cho cac mep va loa, to ong chi dung mot cho lam diem nhan (luoi quat o lung) ---
+# --- thong gio: to ong o hai cho quat thoi gio nong (mep phai canh cooler, luoi quat o lung), khe bo tron cho cac cho con lai ---
 SLOT, PITCH = 2.2, 10/3             # khe rong 2.2, buoc 3.33: ba khe cho moi nut bam (nut cach nhau 10)
 INTAKE_X0, INTAKE_N, INTAKE_SKIP = 59.63, 16, 6         # mep tren: mot luoi khe tu phai sang trai, trung tam HDMI 0 va HDMI 1; bo khe thu 6 o duong ghep
 INTAKE_Z = (-8.7, -1.5)
-EXH_N, EXH_Z = 13, (-15.0, -0.6)                        # mep phai, canh cooler: 13 khe doi xung qua khe the nho
-HOT_N, HOT_Z = 9, (-15.0, -5.2)                         # mep phai, duoi ba nut: 9 khe doi xung qua nut giua, cung day voi cum tren
-FAN_ROWS, FAN_AF, FAN_RIB = (3, 4, 5, 4, 3), 3.5, 1.0   # luc giac lon 19 o cho quat
+EXH_ROWS, EXH_TOP = (10, 11, 10), -0.9                  # mep phai, canh cooler: luc giac dai ba hang, doi xung qua khe the nho va nam tron phia tren hom
+HOT_N, HOT_Z = 9, (-15.0, -5.2)                         # mep phai, duoi ba nut: 9 khe doi xung qua nut giua, canh theo nut
+HEX_AF, HEX_RIB = 3.5, 0.9          # o luc giac, gan giua = 2 duong nhua 0.45
+FAN_ROWS = (3, 4, 5, 4, 3)          # luc giac lon 19 o cho quat
 SPK_C, SPK_N, SPK_L, SPK_PITCH = (73.7, -101.5), 7, 16.0, 3.4
 FAN, FAN_C, FAN_PITCH = 25.0, (73.7, -73.5), 20.0   # [DOAN] lo vit quat 25 mm cach nhau 20
 SUG = J["suggested_structure_already_checked_free"]
@@ -180,6 +181,12 @@ def intake(front):
 def hex_pts(c, af):
     r = af/2/math.cos(math.pi/6)
     return [(c[0]+r*math.sin(k*math.pi/3), c[1]+r*math.cos(k*math.pi/3)) for k in range(6)]
+
+def hex_x(cells, x0, x1, af):
+    """To ong xuyen theo x; dinh nhon huong z nen in dung khong can support"""
+    w = cq.Workplane("YZ", origin=(x0, 0, 0))
+    for c in cells: w = w.polyline(hex_pts(c, af)).close()
+    return w.extrude(x1-x0)
 
 def hex_z(cells, z0, z1, af):
     w = cq.Workplane("XY", origin=(0, 0, z0))
@@ -315,10 +322,8 @@ def vo_sau():
     grip = cq.Workplane(obj=cq.Solid.makeCylinder(SD_R, y1-y0, cq.Vector(ax, y0, zc), cq.Vector(0, 1, 0)))
     for y in SD_FLAT: grip = grip.union(cq.Workplane("XY").sphere(SD_R).translate((ax, y, zc)))
     s = s.cut(grip)
-    ym = (y0+y1)/2; half2 = SD_R**2-(SD_R-SD_GRIP)**2
-    for k in range(EXH_N):                                # khe ngay tren hom the nho ngan lai, chua mot gan deu quanh hom
-        y = ym+(k-(EXH_N-1)/2)*PITCH; dy = max(0.0, abs(y-ym)-(y1-y0)/2-SLOT/2); hh = half2-dy*dy
-        s = s.cut(slot_x(y, max(EXH_Z[0], zc+math.sqrt(hh)+PITCH-SLOT) if hh > 0 else EXH_Z[0], EXH_Z[1], XI1-0.5, XO1+1))
+    zm = EXH_TOP-HEX_AF/math.sqrt(3)-(len(EXH_ROWS)-1)/2*(HEX_AF+HEX_RIB)*math.cos(math.pi/6)
+    s = s.cut(hex_x(patch(((y0+y1)/2, zm), EXH_ROWS, HEX_AF, HEX_RIB), XI1-0.5, XO1+1, HEX_AF))
     for k in range(HOT_N): s = s.cut(slot_x(BTN["VOL_TRU"]+(k-(HOT_N-1)/2)*PITCH, *HOT_Z, XI1-0.5, XO1+1))
     # --- 3 nut: khe chu T ho len duong ghep
     for y in BTN.values():
@@ -327,7 +332,7 @@ def vo_sau():
 
     # --- nap lung: luoi quat phu + 4 lo vit, luoi loa + go dinh vi loa
     fx, fy = FAN_C
-    s = s.cut(hex_z(patch(FAN_C, FAN_ROWS, FAN_AF, FAN_RIB), Z_OUT-1, Z_IN+1, FAN_AF))
+    s = s.cut(hex_z(patch(FAN_C, FAN_ROWS, HEX_AF, HEX_RIB), Z_OUT-1, Z_IN+1, HEX_AF))
     for k in range(SPK_N): s = s.cut(slot_z(SPK_C[0]-SPK_L/2, SPK_C[0]+SPK_L/2, SPK_C[1]+(k-(SPK_N-1)/2)*SPK_PITCH, Z_OUT-1, Z_IN+1))
     for i in (-1, 1):
         for j in (-1, 1): s = s.cut(csk_back((fx+i*FAN_PITCH/2, fy+j*FAN_PITCH/2), Z_IN+1))
