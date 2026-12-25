@@ -163,3 +163,7 @@ The design is finished and checked on the computer. **No board has been manufact
 - Key matrix cross-checked with [solderparty/i2c_puppet](https://github.com/solderparty/i2c_puppet) (MIT).
 - Inspired by [HackberryPi 5](https://github.com/ZitaoTech/HackberryPi5) and other handheld Pi projects.
 - Board drawn with [EasyEDA Pro](https://pro.easyeda.com), case with [CadQuery](https://github.com/CadQuery/cadquery).
+
+## License
+
+[MIT](LICENSE). Library parts and 3D models made by others keep their own terms.

@@ -161,3 +161,7 @@ Thiết kế đã xong và đã kiểm trên máy tính. **Chưa có board nào 
 - Ma trận phím đối chiếu với [solderparty/i2c_puppet](https://github.com/solderparty/i2c_puppet) (MIT).
 - Lấy cảm hứng từ [HackberryPi 5](https://github.com/ZitaoTech/HackberryPi5) và các máy Pi cầm tay khác.
 - Board vẽ bằng [EasyEDA Pro](https://pro.easyeda.com), vỏ vẽ bằng [CadQuery](https://github.com/CadQuery/cadquery).
+
+## Giấy phép
+
+[MIT](LICENSE). Linh kiện thư viện và mô hình 3D của bên khác vẫn theo điều khoản riêng của họ.
