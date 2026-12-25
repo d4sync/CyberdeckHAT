@@ -9,7 +9,7 @@ Cả máy 92 × 143.8 × 24.8 mm. Ảnh dưới đây dựng từ file 3D thật
 
 | Số | Chi tiết | Số | Chi tiết |
 |---|---|---|---|
-| 1 | `khung_truoc` khung trước | 8 | `vach_pin` vách che pin |
+| 1 | `khung_truoc` khung trước, có gờ che rìa bàn phím | 8 | `vach_pin` vách che pin |
 | 2 | màn hình HXR401 4 inch | 9 | hai cell 605080 xếp chồng |
 | 3 | bàn phím BlackBerry Q20 | 10 | loa 20 × 30 và quạt phụ 25 × 25 × 10 (tùy chọn) |
 | 4 | board CyberdeckHAT | 11 | `nut_bam` ba nút cạnh |
@@ -47,14 +47,19 @@ Tọa độ (x, y) tính bằng mm từ góc trên trái của board, nhìn từ
 
 ## 2. In vỏ
 
-**In thử trước**, vì khe quanh cổng chỉ 0.25 mm và mỗi máy in lệch một kiểu. Bốn file trong `case/test_fit` là các góc cắt ra từ vỏ thật:
+**In thử trước**, vì khe quanh cổng và quanh phím chỉ 0.25 mm mà mỗi máy in lệch một kiểu. Năm file trong `case/test_fit` là các mảnh cắt ra từ vỏ thật:
 
-| In cặp này | Để thử |
+| In | Để thử |
 |---|---|
+| `thu_ban_phim` | vòng quanh bàn phím: phím lọt cửa sổ, rìa dưới lọt hốc |
 | `thu_cong_trai_vo_sau` và `thu_cong_trai_khung` | lỗ Ethernet, USB 3, USB 2 |
 | `thu_cong_tren_vo_sau` và `thu_cong_tren_khung` | lỗ USB-C, HDMI của Pi |
 
-Ghép từng cặp rồi ướm vào Pi thật. Nếu kẹt, sửa số khe trong `case/source/vo_cyberdeck.py` lên 0.30 tới 0.35 rồi chạy lại.
+Ướm vòng phím lên bàn phím thật, ghép từng cặp cổng rồi ướm vào Pi thật. Nếu kẹt, sửa số khe trong `case/source/vo_cyberdeck.py` lên 0.30 tới 0.35 rồi chạy lại.
+
+Bàn phím Q20 có hai lớp. Lớp dưới có rìa và tai ốc nhô ra ở phía dưới, khung trước che phần này bằng một gờ dày 1.0 mm. Bản vẽ lấy phím dày 2.5 mm, trong đó rìa 1.0 mm; hốc chứa được rìa dày tới khoảng 1.4 mm. Hãy đo phím của bạn trước khi in khung.
+
+![Rìa dưới của bàn phím trước và sau khi có khung](images/keyboard_lip.jpg)
 
 Sau đó in năm file trong `case/print`:
 
@@ -63,14 +68,25 @@ Sau đó in năm file trong `case/print`:
 | File | Ghi chú |
 |---|---|
 | `khung_truoc.stl` | mặt ngoài úp xuống bàn in |
-| `vo_sau.stl` | có một cầu nhựa dài 12 mm trên khe thẻ nhớ, máy tự kéo được |
+| `vo_sau.stl` | mặt lưng úp xuống; có một cầu nhựa dài 12 mm trên khe thẻ nhớ, máy tự kéo được |
 | `vach_pin.stl` | có dải đỡ mỏng 16 mm ở cạnh trái, in xong bẻ bỏ rồi dũa sạch |
-| `nut_bam.stl` | đủ ba nút |
+| `nut_bam.stl` | đủ ba nút, bật brim |
 | `tru_do.stl` | đủ hai trụ, bật brim cho khỏi đổ |
 
 - File đã đặt sẵn đúng chiều. **Tắt support** cho mọi file.
-- Đầu phun 0.4 mm, lớp 0.2 mm, 3 tới 4 vòng thành. Muốn mép cổng mịn hơn thì lớp 0.12 tới 0.16.
-- Dùng **PETG hoặc ASA**, không dùng PLA vì trong máy nóng. Vách pin nên dùng nhựa chống cháy V-0.
+- Nên dùng **PETG đen nhám (matte)** trên tấm PEI nhám: mặt trước và mặt lưng úp xuống bàn nên ăn vân sần của tấm. Máy hay phơi nắng thì dùng ASA. Không dùng PLA vì mềm từ khoảng 55 °C. Tránh nhựa pha sợi carbon vì có thể cản sóng Wi-Fi.
+- Vách pin nên dùng nhựa chống cháy V-0.
+
+| Cài đặt cho PETG | Giá trị |
+|---|---|
+| Đầu phun, lớp | 0.4 mm, lớp 0.2 mm (muốn mép mịn hơn: 0.16) |
+| Thành, mặt trên và dưới | 4 vòng thành, 5 lớp |
+| Ruột | 25 % gyroid |
+| Nhiệt độ | theo nhãn cuộn nhựa, thường đầu phun 235 tới 250 °C, bàn 75 tới 85 °C |
+| Quạt | 30 tới 50 %, cầu nhựa 100 % |
+| Bù chân voi (elephant foot) | 0.1 tới 0.15 mm |
+
+Sấy cuộn PETG trước khi in để lưới tổ ong không bị tơ nhựa.
 
 In xong thì ép ba ốc cấy nhiệt: hai `tru_do` và cột ở góc dưới của `vo_sau`.
 
@@ -102,24 +118,25 @@ In xong thì ép ba ốc cấy nhiệt: hai `tru_do` và cột ở góc dưới 
 3. Đậy `vach_pin`, bắt ba vít M2 × 6. Siết vừa tay, không ép lên cell.
 4. **Chưa cắm pin vào board.** Bọc tạm hai đầu phích bằng băng cách điện.
 
-### Bước 3: khung trước lên board
+### Bước 3: bàn phím, rồi khung trước
 
-![Ướm khung lệch lên trên 2.5 mm rồi hạ và đẩy vào](images/step4_front_frame.jpg)
+![Đặt bàn phím lên board, ướm khung lệch lên trên 2.5 mm, hạ và đẩy vào](images/step4_front_frame.jpg)
 
-> **Khung trước phải lắp trước khi cắm Pi.** Khung ôm nửa trên của cổng HDMI và USB-C, nên khi Pi đã cắm thì không lùa khung vào được nữa.
+> **Đúng thứ tự: bàn phím, khung trước, rồi mới tới Pi.** Gờ của khung đè lên rìa bàn phím nên phím không lùa vào sau được. Khung cũng ôm nửa trên của cổng HDMI và USB-C, nên khi Pi đã cắm thì không lắp khung được nữa.
 
 1. Cắm dây J5 (nút nguồn của Pi) vào board nếu dùng.
-2. Đặt khung lệch ra ngoài mép trên khoảng 2.5 mm, hạ xuống gần sát board, đẩy vào cho khớp rồi hạ hết.
-3. Vặn hai trụ M2.5 × 15 ở mặt sau, bắt hai vít M2.5 × 8 từ mặt trước. Trụ đồng ở (24, 4), trụ nylon ở (82, 4).
-4. Bắt vít M2.5 × 6 với đai ốc ở bên trái bàn phím.
+2. Luồn cáp bàn phím qua khe dọc bên trái, ấn vào J10. **J10 không có khóa chống ngược**: kiểm dấu chấm chân 1 trước khi ấn. Cắm ngược sẽ hỏng trackpad.
+3. Đặt bàn phím đúng khung in trên board, chưa ép keo chặt.
+4. Đặt khung lệch ra ngoài mép trên khoảng 2.5 mm, hạ xuống gần sát board, đẩy vào cho khớp rồi hạ hết. Chỉnh cho khe quanh phím đều nhau rồi ép keo.
+5. Vặn hai trụ M2.5 × 15 ở mặt sau, bắt hai vít M2.5 × 8 từ mặt trước. Trụ đồng ở (24, 4), trụ nylon ở (82, 4).
+6. Bắt vít M2.5 × 6 với đai ốc ở bên trái bàn phím.
 
-### Bước 4: màn hình và bàn phím
+### Bước 4: màn hình
 
-![Luồn cáp màn hình và bàn phím qua khe](images/step5_screen_keyboard.jpg)
+![Luồn cáp màn hình qua khe rồi đặt màn vào ô](images/step5_screen.jpg)
 
 1. Luồn cáp màn hình qua khe ngang, cắm vào J7, đẩy hết cỡ rồi mới gập khóa.
-2. Luồn cáp bàn phím qua khe dọc bên trái, ấn vào J10. **J10 không có khóa chống ngược**: kiểm dấu chấm chân 1 trước khi ấn. Cắm ngược sẽ hỏng trackpad.
-3. Dán màn hình và bàn phím vào hai ô của khung. Mặt trên của chúng phải phẳng với mặt khung.
+2. Dán màn hình vào ô trên của khung. Mặt kính phải phẳng với mặt khung.
 
 ### Bước 5: cắm Pi 5
 

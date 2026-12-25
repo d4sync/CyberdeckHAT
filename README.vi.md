@@ -75,7 +75,7 @@
       <sub>Cắm trực tiếp, không cấn Active Cooler</sub>
     </td>
     <td align="center" width="50%">
-      <img src="docs/images/step5_screen_keyboard.jpg" alt="Màn hình và bàn phím vào khung trước" /><br />
+      <img src="docs/images/front_stack.jpg" alt="Bàn phím nằm sau khung trước, màn hình đặt vào từ phía trước" /><br />
       <strong>2. Màn hình và bàn phím</strong><br />
       <sub>Hai cáp luồn qua khe trên board</sub>
     </td>
@@ -141,7 +141,7 @@ Thiết kế đã xong và đã kiểm trên máy tính. **Chưa có board nào 
 | Luật thiết kế | kiểm tra của EasyEDA Pro, 0 lỗi |
 | Dòng, sụt áp, nhiệt | tính trên đồng thật của board |
 | Lắp ghép | thử va chạm 3D với Pi 5 và Active Cooler |
-| Vỏ | không cấn, in không cần support |
+| Vỏ | không cấn, in không cần support, khe tản nhiệt tổ ong |
 
 | Còn phải làm | |
 |---|---|

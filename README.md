@@ -75,7 +75,7 @@
       <sub>Direct plug-in, clear of the Active Cooler</sub>
     </td>
     <td align="center" width="50%">
-      <img src="docs/images/step5_screen_keyboard.jpg" alt="Screen and keyboard going into the front frame" /><br />
+      <img src="docs/images/front_stack.jpg" alt="Keyboard behind the front frame, screen in front of it" /><br />
       <strong>2. Screen and keyboard</strong><br />
       <sub>Both cables pass through slots in the board</sub>
     </td>
@@ -143,7 +143,7 @@ The design is finished and checked on the computer. **No board has been manufact
 | Design rules | EasyEDA Pro rule check, 0 errors |
 | Current, voltage drop, heat | calculated on the real copper |
 | Fit | 3D collision check against the Pi 5 with Active Cooler |
-| Case | no collisions, prints without supports |
+| Case | no collisions, prints without supports, honeycomb vents |
 
 | Still to do | |
 |---|---|
