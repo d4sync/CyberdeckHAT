@@ -30,7 +30,7 @@
 
 <br />
 
-<sub><em>Dựng từ file thật của board, Pi 5 và vỏ. Chữ trên màn hình và hình dáng phím là minh họa.</em></sub>
+<sub><em>Dựng từ file thật của board, Pi 5 và vỏ, kèm ảnh chụp bàn phím Q20 thật. Chữ trên màn hình là minh họa.</em></sub>
 
 </div>
 
@@ -123,6 +123,18 @@ Board nằm sát ngay trên cooler, nên nếu để trống thì quạt sẽ h�
 <p align="center">
   <img src="docs/images/airflow_vi.jpg" alt="Mặt cắt qua cooler: gió nóng đi đâu khi không có và khi có ống gió" width="760" /><br />
   <sub>Kết quả tính toán với 12 W nhiệt, chưa đo trên máy thật</sub>
+</p>
+
+### Mô phỏng luồng gió
+
+Cùng một vỏ, cùng quạt và cùng lượng nhiệt, chỉ khác ở ống gió. Khí mát vào từ mép trên và khe cạnh nút, gió nóng ra ở mép phải và quạt lưng.
+
+<p align="center">
+  <img src="docs/images/airflow3d_vi.jpg" alt="Đường gió 3D trong máy, tô màu theo độ nóng, không có và có ống gió" width="900" />
+</p>
+
+<p align="center">
+  <img src="docs/images/airflow_top_vi.jpg" alt="Nhiệt và hướng gió ở mặt cắt ngang qua lá nhôm của cooler" width="820" />
 </p>
 
 ## Tài liệu

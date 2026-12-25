@@ -30,7 +30,7 @@
 
 <br />
 
-<sub><em>Rendered from the real board, Pi 5 and case files. The text on the screen and the shape of the keys are illustrations.</em></sub>
+<sub><em>Rendered from the real board, Pi 5 and case files, with a photo of a real Q20 keyboard. The text on the screen is an illustration.</em></sub>
 
 </div>
 
@@ -123,6 +123,18 @@ The board sits right above the cooler, so with nothing in between the fan sucks 
 <p align="center">
   <img src="docs/images/airflow_en.jpg" alt="Cut through the cooler: where the hot air goes without and with the air guide" width="760" /><br />
   <sub>Calculated for 12 W of heat, not measured on a real machine yet</sub>
+</p>
+
+### Airflow simulation
+
+Same case, same fans and same heat; only the air guide differs. Cool air enters at the top edge and beside the buttons, hot air leaves at the right edge and through the rear fan.
+
+<p align="center">
+  <img src="docs/images/airflow3d_en.jpg" alt="3D air paths through the machine, coloured by temperature, without and with the air guide" width="900" />
+</p>
+
+<p align="center">
+  <img src="docs/images/airflow_top_en.jpg" alt="Temperature and air direction in a cut through the cooler fins" width="820" />
 </p>
 
 ## Guides
